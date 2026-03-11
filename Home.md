@@ -2,7 +2,7 @@
 
 We’ll go in small, confidence-building steps, with hands-on labs you can run on your Windows laptop (no AWS charges at first).
 
-Phase 1: Terraform Foundations (Day 1–2)
+### Phase 1: Terraform Foundations (Day 1–2)
 
 Goal: Understand what Terraform actually does
 
