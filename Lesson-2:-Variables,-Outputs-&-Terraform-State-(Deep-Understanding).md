@@ -78,6 +78,52 @@ Run:
 
 terraform plan
 
+venkat@ubuntu-srelab:~/terraform-zero$ terraform plan
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.example will be created
+  + resource "local_file" "example" {
+      + content              = "Hello Venkat"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "hello.txt"
+      + id                   = (known after apply)
+    }
+
+  # local_file.hello will be created
+  + resource "local_file" "hello" {
+      + content              = "Hello Venkat, we just started and Terraform is working!"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "hello.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply"
+now.
+venkat@ubuntu-srelab:~/terraform-zero$
+
+
 Then:
 
 terraform apply
@@ -89,6 +135,79 @@ hello.txt
 Inside the file:
 
 Hello Venkat
+
+venkat@ubuntu-srelab:~/terraform-zero$ terraform apply
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.example will be created
+  + resource "local_file" "example" {
+      + content              = "Hello Venkat"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "hello.txt"
+      + id                   = (known after apply)
+    }
+
+  # local_file.hello will be created
+  + resource "local_file" "hello" {
+      + content              = "Hello Venkat, we just started and Terraform is working!"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "hello.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.hello: Creating...
+local_file.example: Creating...
+local_file.hello: Creation complete after 0s [id=c00163e2c065cbda359a7ef068e7ff9f947b2612]
+local_file.example: Creation complete after 0s [id=d2305a24759d62c5455b828cfa0095e0462ec197]
+
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+venkat@ubuntu-srelab:~/terraform-zero$ ls
+hello.txt  main-1.tf  main.tf  terraform.tfstate  terraform.tfstate.backup  variables.tf
+venkat@ubuntu-srelab:~/terraform-zero$ ll
+total 40
+drwxrwxr-x  3 venkat venkat 4096 Mar 12 16:49 ./
+drwxr-x--- 21 venkat venkat 4096 Mar 12 00:32 ../
+-rwxrwxr-x  1 venkat venkat   12 Mar 12 16:49 hello.txt*
+-rw-rw-r--  1 venkat venkat  271 Mar 12 12:56 main-1.tf
+-rw-rw-r--  1 venkat venkat   99 Mar 12 16:46 main.tf
+drwxr-xr-x  3 venkat venkat 4096 Mar 12 00:34 .terraform/
+-rw-r--r--  1 venkat venkat 1182 Mar 12 00:34 .terraform.lock.hcl
+-rw-rw-r--  1 venkat venkat 3108 Mar 12 16:49 terraform.tfstate
+-rw-rw-r--  1 venkat venkat  181 Mar 12 16:49 terraform.tfstate.backup
+-rw-rw-r--  1 venkat venkat  226 Mar 12 16:45 variables.tf
+venkat@ubuntu-srelab:~/terraform-zero$ cat hello.txt
+Hello Venkat
+venkat@ubuntu-srelab:~/terraform-zero$
+
+
+
+
 Part 5: Overriding Variables
 
 You can change variables without editing code.
