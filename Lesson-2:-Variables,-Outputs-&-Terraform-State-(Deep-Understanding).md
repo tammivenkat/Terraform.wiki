@@ -1,4 +1,4 @@
-Part 1: Why Variables are Needed
+### Part 1: Why Variables are Needed
 
 Imagine this hard-coded configuration:
 
@@ -10,16 +10,14 @@ resource "local_file" "example" {
 Problems:
 
 Cannot reuse code
-
 Cannot switch environments
-
 Cannot parameterize deployments
 
 Solution → Variables
 
 Variables allow you to change behavior without changing code.
 
-Part 2: Creating Variables
+### Part 2: Creating Variables
 
 Create a file:
 
@@ -45,7 +43,8 @@ Field	Meaning
 description	human readable explanation
 type	data type
 default	fallback value
-Part 3: Using Variables in Resources
+
+### Part 3: Using Variables in Resources
 
 Now update main.tf.
 
