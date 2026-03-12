@@ -1,5 +1,6 @@
 In this lesson you will learn:
 
+
 terraform fmt (code formatting)
 terraform validate (configuration validation)
 Terraform dependency graph
@@ -18,9 +19,7 @@ terraform fmt
 What it does:
 
 Fixes spacing
-
 Aligns arguments
-
 Standardizes indentation
 
 Example before formatting:
@@ -36,17 +35,17 @@ resource "local_file" "example" {
   filename = "hello.txt"
   content  = "Hello Venkat"
 }
+
 Why this matters
 
 In real projects:
 
 multiple engineers write Terraform code
-
 consistent formatting is required
 
 Many teams run terraform fmt in CI pipelines.
 
-2️⃣ Terraform Validation (terraform validate)
+### 2️⃣ Terraform Validation (terraform validate)
 
 This command checks whether the configuration is syntactically valid.
 
@@ -66,6 +65,24 @@ filename = var.filenam
 Running:
 
 terraform validate
+
+venkat@ubuntu-srelab:~/terraform-zero$ vi main.tf
+venkat@ubuntu-srelab:~/terraform-zero$ terraform validate
+╷
+│ Error: Reference to undeclared input variable
+│
+│   on main.tf line 2, in resource "local_file" "example":
+│    2:   filename = var.filenae
+│
+│ An input variable with the name "filenae" has not been declared. Did you mean "filename"?
+╵
+venkat@ubuntu-srelab:~/terraform-zero$ vi main.tf
+venkat@ubuntu-srelab:~/terraform-zero$ terraform validate
+Success! The configuration is valid.
+
+venkat@ubuntu-srelab:~/terraform-zero$
+
+
 
 Terraform detects the error:
 
