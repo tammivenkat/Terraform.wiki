@@ -1,14 +1,12 @@
 In real environments, Terraform code must support:
 
 Multiple environments (dev / test / prod)
-
 Different configurations
-
 Clean project organization
 
 This lesson explains how teams structure Terraform projects.
 
-1️⃣ Terraform Project Structure
+### 1️⃣ Terraform Project Structure
 
 Terraform loads all .tf files in the directory automatically.
 
@@ -22,6 +20,9 @@ terraform-zero/
 ├── dev.tfvars
 ├── prod.tfvars
 └── terraform.tfstate
+
+<img width="872" height="272" alt="image" src="https://github.com/user-attachments/assets/e38db248-0fd8-4eaf-8482-4df8b03f09a8" />
+
 
 Meaning of each file:
 
@@ -38,7 +39,7 @@ Terraform merges all .tf files into one configuration.
 
 File names are just for organization.
 
-2️⃣ Using .tfvars Files
+### ### 2️⃣ Using .tfvars Files
 
 Instead of typing variables manually every time:
 
