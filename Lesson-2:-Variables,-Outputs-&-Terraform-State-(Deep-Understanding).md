@@ -208,7 +208,7 @@ venkat@ubuntu-srelab:~/terraform-zero$
 
 
 
-Part 5: Overriding Variables
+### Part 5: Overriding Variables
 
 You can change variables without editing code.
 
@@ -220,13 +220,83 @@ Now the file content becomes:
 
 Hello LittleVille
 
+venkat@ubuntu-srelab:~/terraform-zero$ terraform apply -var="username=LittleVille"
+local_file.hello: Refreshing state... [id=c00163e2c065cbda359a7ef068e7ff9f947b2612]
+local_file.example: Refreshing state... [id=d2305a24759d62c5455b828cfa0095e0462ec197]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # local_file.example must be replaced
+-/+ resource "local_file" "example" {
+      ~ content              = "Hello Venkat" -> "Hello LittleVille" # forces replacement
+      ~ content_base64sha256 = "3QEzOvF1QOAFtSTrzD74/3SRQa7XHgbkO07smJttOHo=" -> (known after apply)
+      ~ content_base64sha512 = "VsM2h6ZJN1hdfU8mSj0v6jx0hzgtDBqmzBLl+J/0wCiNTGEijmILWN7aRyQymRy6ofOrlnJRp5Y4fS63KolgYA==" -> (known after apply)
+      ~ content_md5          = "8021d8fda4d91aec50f546937977e522" -> (known after apply)
+      ~ content_sha1         = "d2305a24759d62c5455b828cfa0095e0462ec197" -> (known after apply)
+      ~ content_sha256       = "dd01333af17540e005b524ebcc3ef8ff749141aed71e06e43b4eec989b6d387a" -> (known after apply)
+      ~ content_sha512       = "56c33687a64937585d7d4f264a3d2fea3c7487382d0c1aa6cc12e5f89ff4c0288d4c61228e620b58deda472432991cbaa1f3ab967251a796387d2eb72a896060" -> (known after apply)
+      ~ id                   = "d2305a24759d62c5455b828cfa0095e0462ec197" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+  # local_file.hello will be created
+  + resource "local_file" "hello" {
+      + content              = "Hello Venkat, we just started and Terraform is working!"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "hello.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 2 to add, 0 to change, 1 to destroy.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.example: Destroying... [id=d2305a24759d62c5455b828cfa0095e0462ec197]
+local_file.example: Destruction complete after 0s
+local_file.hello: Creating...
+local_file.hello: Creation complete after 0s [id=c00163e2c065cbda359a7ef068e7ff9f947b2612]
+local_file.example: Creating...
+local_file.example: Creation complete after 0s [id=3051a7dfac9aff8bc6506d8bf34944d0aea7aec5]
+
+Apply complete! Resources: 2 added, 0 changed, 1 destroyed.
+venkat@ubuntu-srelab:~/terraform-zero$ ll
+total 40
+drwxrwxr-x  3 venkat venkat 4096 Mar 12 16:59 ./
+drwxr-x--- 21 venkat venkat 4096 Mar 12 00:32 ../
+-rwxrwxr-x  1 venkat venkat   17 Mar 12 16:59 hello.txt*
+-rw-rw-r--  1 venkat venkat  271 Mar 12 12:56 main-1.tf
+-rw-rw-r--  1 venkat venkat   99 Mar 12 16:46 main.tf
+drwxr-xr-x  3 venkat venkat 4096 Mar 12 00:34 .terraform/
+-rw-r--r--  1 venkat venkat 1182 Mar 12 00:34 .terraform.lock.hcl
+-rw-rw-r--  1 venkat venkat 3114 Mar 12 16:59 terraform.tfstate
+-rw-rw-r--  1 venkat venkat 3108 Mar 12 16:59 terraform.tfstate.backup
+-rw-rw-r--  1 venkat venkat  226 Mar 12 16:45 variables.tf
+venkat@ubuntu-srelab:~/terraform-zero$ cat hello.txt
+Hello LittleVillevenkat@ubuntu-srelab:~/terraform-zero$
+
+
 This is very useful in:
 
 CI/CD pipelines
-
 Dev / Test / Prod environments
 
-Part 6: Terraform Outputs
+
+### Part 6: Terraform Outputs
 
 Outputs allow Terraform to display information after deployment.
 
