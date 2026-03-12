@@ -44,6 +44,10 @@ description	human readable explanation
 type	data type
 default	fallback value
 
+<img width="871" height="586" alt="image" src="https://github.com/user-attachments/assets/6c8c556c-440e-4234-9a89-c4cc460d156f" />
+
+
+
 ### Part 3: Using Variables in Resources
 
 Now update main.tf.
