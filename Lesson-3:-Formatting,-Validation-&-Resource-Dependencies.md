@@ -90,16 +90,14 @@ Reference to undeclared variable
 
 This helps detect issues before infrastructure changes occur.
 
-3️⃣ Terraform Dependency Graph
+### 3️⃣ Terraform Dependency Graph
 
 Terraform builds a dependency graph of all resources.
 
 This determines:
 
 creation order
-
 modification order
-
 deletion order
 
 Example resources:
@@ -116,7 +114,7 @@ VPC → Subnet → EC2
 Destroy order:
 
 EC2 → Subnet → VPC
-4️⃣ Implicit Dependencies (Automatic)
+### 4️⃣ Implicit Dependencies (Automatic)
 
 Terraform detects dependencies automatically when one resource references another resource.
 
@@ -142,7 +140,7 @@ file1 → file2
 
 No manual dependency required.
 
-5️⃣ Explicit Dependencies (depends_on)
+### 5️⃣ Explicit Dependencies (depends_on)
 
 Sometimes Terraform cannot detect dependency automatically.
 
@@ -209,3 +207,5 @@ terraform validate	check configuration correctness
 Dependency graph	determines resource execution order
 Implicit dependency	automatic resource dependency
 Explicit dependency	manual dependency using depends_on
+
+
