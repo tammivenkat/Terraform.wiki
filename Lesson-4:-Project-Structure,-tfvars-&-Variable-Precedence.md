@@ -39,7 +39,7 @@ Terraform merges all .tf files into one configuration.
 
 File names are just for organization.
 
-### ### 2️⃣ Using .tfvars Files
+### 2️⃣ Using .tfvars Files
 
 Instead of typing variables manually every time:
 
@@ -62,7 +62,7 @@ terraform apply -var-file="dev.tfvars"
 
 Terraform will read variables from that file.
 
-3️⃣ Multiple Environment Example
+### 3️⃣ Multiple Environment Example
 
 You can create different tfvars files.
 
@@ -96,7 +96,7 @@ terraform apply -var-file="prod.tfvars"
 
 Same code → different environment behavior.
 
-4️⃣ Variable Precedence (Very Important)
+### 4️⃣ Variable Precedence (Very Important)
 
 Terraform decides variable values using this priority:
 
@@ -120,7 +120,7 @@ terraform apply -var="username=override"
 
 This will override everything else.
 
-5️⃣ terraform.tfvars (Automatic Loading)
+### 5️⃣ terraform.tfvars (Automatic Loading)
 
 Terraform automatically loads this file:
 
@@ -137,7 +137,7 @@ terraform apply
 
 No need to specify -var-file.
 
-6️⃣ .gitignore for Terraform
+### 6️⃣ .gitignore for Terraform
 
 Never commit these files to Git:
 
