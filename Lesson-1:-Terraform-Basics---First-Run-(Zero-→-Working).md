@@ -20,7 +20,7 @@ Think of it as:
 
 kubectl for infrastructure
 
-Step 2: Install Terraform on Ubuntu
+### Step 2: Install Terraform on Ubuntu
 
 Open terminal and run exactly this:
 
@@ -81,7 +81,7 @@ Save & exit (CTRL + O, Enter, CTRL + X).
 
 
 
-Step 4: Initialize Terraform (VERY IMPORTANT)
+### Step 4: Initialize Terraform (VERY IMPORTANT)
 
 venkat@ubuntu-srelab:~/terraform-zero$ terraform init
 
@@ -149,7 +149,7 @@ resource "local_file" "hello" {
 
 Save & exit.
 
-Step 6: See what Terraform plans to do
+### Step 6: See what Terraform plans to do
 terraform plan
 
 You’ll see:
@@ -191,12 +191,50 @@ venkat@ubuntu-srelab:~/terraform-zero$
 
 “I will create a file called hello.txt”
 
-Step 7: Apply (this actually creates it)
+### Step 7: Apply (this actually creates it)
 terraform apply
 
 Type:
 
 yes
+
+venkat@ubuntu-srelab:~/terraform-zero$ terraform apply
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.hello will be created
+  + resource "local_file" "hello" {
+      + content              = "Hello Venkat, we just started and Terraform is working!"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "hello.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.hello: Creating...
+local_file.hello: Creation complete after 0s [id=c00163e2c065cbda359a7ef068e7ff9f947b2612]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+venkat@ubuntu-srelab:~/terraform-zero$
+
+
 
 🎉 DONE!
 
@@ -205,9 +243,15 @@ Check:
 ls
 cat hello.txt
 
+venkat@ubuntu-srelab:~/terraform-zero$ ls
+hello.txt  main.tf  terraform.tfstate
+venkat@ubuntu-srelab:~/terraform-zero$ cat hello.txt
+Hello Venkat, we just started and Terraform is working!venkat@ubuntu-srelab:~/terraform-zero$
+
 You just created infrastructure using code.
 
-Step 8: Destroy (cleanup)
+
+### Step 8: Destroy (cleanup)
 terraform destroy
 
 Type:
@@ -215,6 +259,58 @@ Type:
 yes
 
 File will be removed.
+
+venkat@ubuntu-srelab:~/terraform-zero$ terraform destroy
+local_file.hello: Refreshing state... [id=c00163e2c065cbda359a7ef068e7ff9f947b2612]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # local_file.hello will be destroyed
+  - resource "local_file" "hello" {
+      - content              = "Hello Venkat, we just started and Terraform is working!" -> null
+      - content_base64sha256 = "/FjLJ1d3+250f+Dhj9RbpOcGYJjrUW67SdMCbnt+sdM=" -> null
+      - content_base64sha512 = "/OO8jFWQiW3imGz/NC+/dLvbTzMB+FBtc2G92yZBP46TenQvJhgZDylXI5EwYKmeY8izCLH9vPz4684IdEf4fg==" -> null
+      - content_md5          = "7165058b4aefb616f5040f4518bf23ac" -> null
+      - content_sha1         = "c00163e2c065cbda359a7ef068e7ff9f947b2612" -> null
+      - content_sha256       = "fc58cb275777fb6e747fe0e18fd45ba4e7066098eb516ebb49d3026e7b7eb1d3" -> null
+      - content_sha512       = "fce3bc8c5590896de2986cff342fbf74bbdb4f3301f8506d7361bddb26413f8e937a742f2618190f295723913060a99e63c8b308b1fdbcfcf8ebce087447f87e" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "hello.txt" -> null
+      - id                   = "c00163e2c065cbda359a7ef068e7ff9f947b2612" -> null
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: yes
+
+local_file.hello: Destroying... [id=c00163e2c065cbda359a7ef068e7ff9f947b2612]
+local_file.hello: Destruction complete after 0s
+
+Destroy complete! Resources: 1 destroyed.
+venkat@ubuntu-srelab:~/terraform-zero$ ll
+total 28
+drwxrwxr-x  3 venkat venkat 4096 Mar 12 13:03 ./
+drwxr-x--- 21 venkat venkat 4096 Mar 12 00:32 ../
+-rw-rw-r--  1 venkat venkat  271 Mar 12 12:56 main.tf
+drwxr-xr-x  3 venkat venkat 4096 Mar 12 00:34 .terraform/
+-rw-r--r--  1 venkat venkat 1182 Mar 12 00:34 .terraform.lock.hcl
+-rw-rw-r--  1 venkat venkat  181 Mar 12 13:03 terraform.tfstate
+-rw-rw-r--  1 venkat venkat 1666 Mar 12 13:03 terraform.tfstate.backup
+venkat@ubuntu-srelab:~/terraform-zero$ ls
+main.tf  terraform.tfstate  terraform.tfstate.backup
+venkat@ubuntu-srelab:~/terraform-zero$
+
+
+
+
 
 What you learned (important)
 
