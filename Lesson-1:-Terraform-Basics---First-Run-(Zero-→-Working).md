@@ -84,6 +84,7 @@ Save & exit (CTRL + O, Enter, CTRL + X).
 Step 4: Initialize Terraform (VERY IMPORTANT)
 
 venkat@ubuntu-srelab:~/terraform-zero$ terraform init
+
 Initializing the backend...
 Initializing provider plugins...
 - Finding hashicorp/local versions matching "~> 2.5"...
@@ -125,7 +126,7 @@ Add this below the provider:
 
 resource "local_file" "hello" {
   filename = "hello.txt"
-  content  = "Hello Venkat, Terraform is working!"
+  content  = "Hello Venkat, we just started and Terraform is working!"
 }
 
 Final file should look like:
@@ -143,7 +144,7 @@ provider "local" {}
 
 resource "local_file" "hello" {
   filename = "hello.txt"
-  content  = "Hello Venkat, Terraform is working!"
+  content  = "Hello Venkat, we just started and Terraform is working!"
 }
 
 Save & exit.
@@ -204,12 +205,3 @@ Terraform keeps state (we’ll cover this next)
 
 Next lesson (Lesson 2)
 
-If you’re comfortable so far, next we’ll cover:
-
-Variables (variable.tf)
-
-Outputs
-
-Terraform state (terraform.tfstate)
-
-Why state is critical in real projects
