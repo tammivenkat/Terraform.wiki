@@ -315,6 +315,71 @@ Run:
 
 terraform apply
 
+venkat@ubuntu-srelab:~/terraform-zero$ vi outputs.tf
+venkat@ubuntu-srelab:~/terraform-zero$ terraform apply
+local_file.example: Refreshing state... [id=3051a7dfac9aff8bc6506d8bf34944d0aea7aec5]
+local_file.hello: Refreshing state... [id=c00163e2c065cbda359a7ef068e7ff9f947b2612]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # local_file.example must be replaced
+-/+ resource "local_file" "example" {
+      ~ content              = "Hello LittleVille" -> "Hello Venkat" # forces replacement
+      ~ content_base64sha256 = "NFCFZQklyp9iQmIpzWdjdAkGpWCjnfl7ynE42MuiJsA=" -> (known after apply)
+      ~ content_base64sha512 = "PKK9Quj82eLTI1P7nlvxRx+eTVOhvvw3VkQSxVDL3adKaGMPH8eC/DiikUwvizLmicPeiIdh/wr6ivhkg4sfqw==" -> (known after apply)
+      ~ content_md5          = "6d051845c812a91c8ff30b222a2f9579" -> (known after apply)
+      ~ content_sha1         = "3051a7dfac9aff8bc6506d8bf34944d0aea7aec5" -> (known after apply)
+      ~ content_sha256       = "345085650925ca9f62426229cd6763740906a560a39df97bca7138d8cba226c0" -> (known after apply)
+      ~ content_sha512       = "3ca2bd42e8fcd9e2d32353fb9e5bf1471f9e4d53a1befc37564412c550cbdda74a68630f1fc782fc38a2914c2f8b32e689c3de888761ff0afa8af864838b1fab" -> (known after apply)
+      ~ id                   = "3051a7dfac9aff8bc6506d8bf34944d0aea7aec5" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+  # local_file.hello will be created
+  + resource "local_file" "hello" {
+      + content              = "Hello Venkat, we just started and Terraform is working!"
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "hello.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 2 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  + file_name_created = "hello.txt"
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+local_file.example: Destroying... [id=3051a7dfac9aff8bc6506d8bf34944d0aea7aec5]
+local_file.example: Destruction complete after 0s
+local_file.hello: Creating...
+local_file.hello: Creation complete after 0s [id=c00163e2c065cbda359a7ef068e7ff9f947b2612]
+local_file.example: Creating...
+local_file.example: Creation complete after 0s [id=d2305a24759d62c5455b828cfa0095e0462ec197]
+
+Apply complete! Resources: 2 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+file_name_created = "hello.txt"
+
+
+
 Output example:
 
 Outputs:
@@ -324,14 +389,11 @@ file_name_created = "hello.txt"
 Outputs are often used to display:
 
 Load balancer DNS
-
 Public IP address
-
 Database endpoint
-
 Kubernetes cluster endpoint
 
-Part 7: Terraform State (VERY IMPORTANT)
+### Part 7: Terraform State (VERY IMPORTANT)
 
 Terraform stores infrastructure metadata in:
 
@@ -340,11 +402,8 @@ terraform.tfstate
 This file contains:
 
 resources created
-
 resource IDs
-
 metadata
-
 dependencies
 
 Example simplified state:
@@ -354,9 +413,7 @@ local_file.example
 Terraform uses this state to know:
 
 what exists
-
 what needs to change
-
 what must be destroyed
 
 Part 8: Golden Rule
