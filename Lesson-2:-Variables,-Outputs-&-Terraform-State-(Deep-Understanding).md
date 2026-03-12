@@ -416,7 +416,7 @@ what exists
 what needs to change
 what must be destroyed
 
-Part 8: Golden Rule
+### Part 8: Golden Rule
 
 Terraform works by comparing:
 
