@@ -67,7 +67,12 @@ Example:
 
 var.username
 var.filename
-Part 4: Running Terraform
+
+<img width="873" height="505" alt="image" src="https://github.com/user-attachments/assets/48ce283a-9c27-40ec-9fcd-8cae0029345c" />
+
+
+
+### Part 4: Running Terraform
 
 Run:
 
