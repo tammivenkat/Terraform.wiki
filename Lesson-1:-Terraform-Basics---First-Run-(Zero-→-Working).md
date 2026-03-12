@@ -77,6 +77,10 @@ provider "local" {}
 
 Save & exit (CTRL + O, Enter, CTRL + X).
 
+<img width="975" height="428" alt="image" src="https://github.com/user-attachments/assets/54590a70-0f9d-4faa-a764-cdd7a95394b8" />
+
+
+
 Step 4: Initialize Terraform (VERY IMPORTANT)
 
 venkat@ubuntu-srelab:~/terraform-zero$ terraform init
