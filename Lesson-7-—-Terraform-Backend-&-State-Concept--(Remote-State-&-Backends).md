@@ -1,6 +1,6 @@
 This is the final core Terraform lesson before moving into real-world production Terraform patterns.
 
-What Is Terraform State?
+### What Is Terraform State?
 
 Terraform maintains a state file to track infrastructure it manages.
 
@@ -25,11 +25,8 @@ This state file stores information like:
 Terraform uses this file to understand:
 
 what resources already exist
-
 what must be created
-
 what must be modified
-
 what must be destroyed
 
 Problem With Local State
@@ -38,7 +35,7 @@ Right now your state lives on your machine:
 
 ~/terraform-zero/terraform.tfstate
 
-Problems in team environments:
+### Problems in team environments:
 
 ❌ Multiple engineers running Terraform
 ❌ State corruption
@@ -59,7 +56,7 @@ Both modify the same infrastructure but different state files.
 
 This breaks infrastructure.
 
-Solution — Terraform Backend
+### Solution — Terraform Backend
 
 A backend tells Terraform where to store state.
 
@@ -72,7 +69,7 @@ GCS backend    → state stored in Google Cloud
 Terraform Cloud → managed backend
 Local Backend (Your Current Setup)
 
-Terraform automatically uses:
+### Terraform automatically uses:
 
 backend "local"
 
@@ -104,7 +101,7 @@ terraform {
     dynamodb_table = "terraform-lock-table"
   }
 }
-What Happens When Backend Changes?
+### What Happens When Backend Changes?
 
 Whenever backend changes, Terraform requires:
 
@@ -116,13 +113,13 @@ Do you want to migrate existing state?
 
 This moves state from local → remote.
 
-Small Lab (We Can Do On Your Laptop)
+## Small Lab (We Can Do On Your Laptop)
 
 We will explicitly configure the local backend.
 
 This will help you understand how backend initialization works.
 
-Step 1 — Create backend.tf
+### Step 1 — Create backend.tf
 
 Run:
 
@@ -142,7 +139,7 @@ state/terraform.tfstate
 
 Instead of root folder.
 
-Step 2 — Run Terraform Init
+### Step 2 — Run Terraform Init
 
 Now run:
 
@@ -153,7 +150,14 @@ Terraform will detect backend change.
 Expected message:
 
 Initializing the backend...
+
+<img width="1053" height="848" alt="image" src="https://github.com/user-attachments/assets/a8accc62-0bd8-4b28-9505-604b107e43ba" />
+
+
 Successfully configured the backend "local"
+
+
+
 Step 3 — Verify New State Location
 
 Check folder:
