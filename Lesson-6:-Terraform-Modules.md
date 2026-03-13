@@ -287,3 +287,17 @@ venkat@ubuntu-srelab:~/terraform-zero$
 <img width="1056" height="426" alt="image" src="https://github.com/user-attachments/assets/a4af05be-326f-4913-9f48-212ac4ea4655" />
 
 
+### Step 6 — Plan
+
+Run:
+
+terraform plan
+
+<img width="1316" height="512" alt="image" src="https://github.com/user-attachments/assets/ad109040-bb65-495a-930b-9b004d12cfab" />
+
+
+terraform apply
+
+<img width="1263" height="687" alt="image" src="https://github.com/user-attachments/assets/b4d1cd2e-52a9-493c-9a43-9c3416109e8e" />
+
+
