@@ -301,3 +301,13 @@ terraform apply
 <img width="1263" height="687" alt="image" src="https://github.com/user-attachments/assets/b4d1cd2e-52a9-493c-9a43-9c3416109e8e" />
 
 
+### One Small Check (Optional but Good Practice)
+
+<img width="997" height="606" alt="image" src="https://github.com/user-attachments/assets/4acd4340-f25d-4836-86c5-78488f91d01f" />
+
+
+<img width="633" height="78" alt="image" src="https://github.com/user-attachments/assets/bc8a8a4d-9546-4988-95ca-30739b27ea8e" />
+
+
+
+
