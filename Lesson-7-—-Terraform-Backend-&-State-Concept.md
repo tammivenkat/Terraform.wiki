@@ -1,0 +1,1 @@
+This is the final core Terraform lesson before moving into real-world production Terraform patterns.
