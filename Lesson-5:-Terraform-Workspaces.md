@@ -125,6 +125,8 @@ terraform.tfstate.d/
 └── prod/
     └── terraform.tfstate
 
+<img width="855" height="608" alt="image" src="https://github.com/user-attachments/assets/9f2ec33f-e7ef-45bb-b525-587a8234ff9f" />
+
 
 
 This means:
