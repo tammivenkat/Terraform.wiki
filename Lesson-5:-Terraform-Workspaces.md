@@ -202,3 +202,6 @@ terraform workspace new	create workspace
 terraform workspace select	switch workspace
 terraform.workspace	reference workspace in code
 Workspace state	separate infrastructure state
+
+<img width="742" height="410" alt="image" src="https://github.com/user-attachments/assets/c38846dc-b27e-47d0-ae88-87830dbc58dc" />
+
