@@ -188,3 +188,102 @@ module "vpc" {
 }
 
 Used by thousands of companies.
+
+
+
+## LAB:- Step-by-Step Lesson 6 Lab (Modules)
+
+### Step 1 — Create Module Directory
+
+venkat@ubuntu-srelab:~/terraform-zero$ mkdir -p modules/localfile
+
+venkat@ubuntu-srelab:~/terraform-zero$ rm *.txt
+venkat@ubuntu-srelab:~/terraform-zero$ tree
+.
+├── dev.tfvars
+├── Explicit_Dependencies
+├── Implicit_Dependencies
+├── main.tf
+├── modules
+│   └── localfile
+├── outputs.tf
+├── terraform.tfstate
+├── terraform.tfstate.backup
+├── terraform.tfstate.d
+│   ├── dev
+│   │   ├── terraform.tfstate
+│   │   └── terraform.tfstate.backup
+│   ├── prod
+│   │   ├── terraform.tfstate
+│   │   └── terraform.tfstate.backup
+│   └── test
+│       ├── terraform.tfstate
+│       └── terraform.tfstate.backup
+├── terraform.tfvars
+└── variables.tf
+
+6 directories, 15 files
+venkat@ubuntu-srelab:~/terraform-zero$
+
+### Step 2 — Create Module main.tf
+
+venkat@ubuntu-srelab:~/terraform-zero$ vi modules/localfile/main.tf
+resource "local_file" "file" {
+  filename = var.filename
+  content  = var.content
+}
+
+save and exit
+
+### Step 3 — Create Module variables.tf
+
+venkat@ubuntu-srelab:~/terraform-zero$ vi modules/localfile/variables.tf
+variable "filename" {}
+variable "content" {}
+
+save and exit
+
+Now your module is ready.
+
+### Step 4 — Modify Root main.tf
+
+Edit your root main.tf.
+
+Replace everything with:
+
+venkat@ubuntu-srelab:~/terraform-zero$ vi main.tf
+module "workspace_file" {
+  source   = "./modules/localfile"
+  filename = "${terraform.workspace}.txt"
+  content  = "Hello from ${terraform.workspace}"
+}
+
+save and exit
+
+Now the root module calls your custom module.
+
+### Step 5 — Initialize Modules
+
+Now run:
+venkat@ubuntu-srelab:~/terraform-zero$ terraform init
+Initializing the backend...
+Initializing modules...
+- workspace_file in modules/localfile
+Initializing provider plugins...
+- Reusing previous version of hashicorp/local from the dependency lock file
+- Using previously-installed hashicorp/local v2.7.0
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+venkat@ubuntu-srelab:~/terraform-zero$
+
+<img width="1056" height="426" alt="image" src="https://github.com/user-attachments/assets/a4af05be-326f-4913-9f48-212ac4ea4655" />
+
+
