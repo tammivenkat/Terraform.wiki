@@ -8,7 +8,7 @@ prod
 
 without duplicating Terraform code.
 
-1️⃣ Default Workspace
+### 1️⃣ Default Workspace
 
 When you initialize Terraform, it automatically creates a workspace called:
 
@@ -21,7 +21,7 @@ terraform workspace show
 Example output:
 
 default
-2️⃣ Listing Workspaces
+### 2️⃣ Listing Workspaces
 
 Command:
 
@@ -33,7 +33,7 @@ Example output:
 
 * means the current active workspace.
 
-3️⃣ Creating a New Workspace
+### 3️⃣ Creating a New Workspace
 
 Create a dev workspace:
 
@@ -52,7 +52,39 @@ Example:
 * default
   dev
   prod
-4️⃣ Switching Workspaces
+
+venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace new dev
+Created and switched to workspace "dev"!
+
+You're now on a new, empty workspace. Workspaces isolate their state,
+so if you run "terraform plan" Terraform will not see any existing state
+for this configuration.
+venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace list
+  default
+* dev
+
+venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace new prod
+Created and switched to workspace "prod"!
+
+You're now on a new, empty workspace. Workspaces isolate their state,
+so if you run "terraform plan" Terraform will not see any existing state
+for this configuration.
+venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace list
+  default
+  dev
+* prod
+
+venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace select dev
+Switched to workspace "dev".
+venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace list
+  default
+* dev
+  prod
+
+venkat@ubuntu-srelab:~/terraform-zero$
+
+
+### 4️⃣ Switching Workspaces
 
 Switch to dev workspace:
 
@@ -66,9 +98,20 @@ Output:
 
 dev
 
+venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace select dev
+Switched to workspace "dev".
+venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace list
+  default
+* dev
+  prod
+
+venkat@ubuntu-srelab:~/terraform-zero$
+
+
+
 Now Terraform operations will use the dev state file.
 
-5️⃣ Workspace State Storage
+### 5️⃣ Workspace State Storage
 
 Each workspace has its own state.
 
@@ -82,6 +125,8 @@ terraform.tfstate.d/
 └── prod/
     └── terraform.tfstate
 
+
+
 This means:
 
 Workspace	Infrastructure
@@ -91,7 +136,7 @@ prod	production infrastructure
 
 Same Terraform code → different state files.
 
-6️⃣ Using Workspace Name in Code
+### 6️⃣ Using Workspace Name in Code
 
 Terraform exposes the current workspace through:
 
@@ -103,6 +148,7 @@ resource "local_file" "example" {
   filename = "${terraform.workspace}.txt"
   content  = "Environment: ${terraform.workspace}"
 }
+
 
 Now behavior changes based on workspace.
 
