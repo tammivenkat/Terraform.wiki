@@ -63,25 +63,9 @@ venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace list
   default
 * dev
 
-venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace new prod
-Created and switched to workspace "prod"!
+<img width="972" height="485" alt="image" src="https://github.com/user-attachments/assets/e4994dae-9dfc-4538-9241-925f996aff29" />
 
-You're now on a new, empty workspace. Workspaces isolate their state,
-so if you run "terraform plan" Terraform will not see any existing state
-for this configuration.
-venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace list
-  default
-  dev
-* prod
 
-venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace select dev
-Switched to workspace "dev".
-venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace list
-  default
-* dev
-  prod
-
-venkat@ubuntu-srelab:~/terraform-zero$
 
 
 ### 4️⃣ Switching Workspaces
@@ -98,14 +82,8 @@ Output:
 
 dev
 
-venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace select dev
-Switched to workspace "dev".
-venkat@ubuntu-srelab:~/terraform-zero$ terraform workspace list
-  default
-* dev
-  prod
+<img width="924" height="190" alt="image" src="https://github.com/user-attachments/assets/25939803-02e9-4cf7-bb1d-ebaa36412c69" />
 
-venkat@ubuntu-srelab:~/terraform-zero$
 
 
 
