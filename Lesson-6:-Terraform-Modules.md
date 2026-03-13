@@ -357,6 +357,10 @@ Workspace	File Created
 dev	dev.txt
 prod	prod.txt
 test	test.txt
+
+<img width="691" height="795" alt="image" src="https://github.com/user-attachments/assets/cb7be75c-ad36-48d9-9c3e-5b8d38f6cff1" />
+
+
 ### 3️⃣ Module Is Working Correctly
 
 Your resource is now created through the module:
