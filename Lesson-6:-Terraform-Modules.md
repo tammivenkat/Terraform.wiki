@@ -309,5 +309,79 @@ terraform apply
 <img width="633" height="78" alt="image" src="https://github.com/user-attachments/assets/bc8a8a4d-9546-4988-95ca-30739b27ea8e" />
 
 
+<img width="873" height="563" alt="image" src="https://github.com/user-attachments/assets/7586c14e-03f7-4a5e-a4b7-060b1544cb2b" />
 
+<img width="873" height="563" alt="image" src="https://github.com/user-attachments/assets/764f063e-2ec4-4ed0-ab19-15ceedb88d96" />
 
+This proves three important Terraform concepts are working correctly.
+
+### 1️⃣ Workspace Isolation
+
+Each workspace maintains its own state.
+
+Example:
+
+terraform workspace select dev
+
+State file used internally:
+
+terraform.tfstate.d/dev/terraform.tfstate
+
+When you switch:
+
+terraform workspace select prod
+
+Terraform now reads:
+
+terraform.tfstate.d/prod/terraform.tfstate
+
+So each workspace manages separate infrastructure.
+
+### 2️⃣ Dynamic Resource Creation Using Workspace
+
+Your module configuration:
+
+module "workspace_file" {
+  source   = "./modules/localfile"
+  filename = "${terraform.workspace}.txt"
+  content  = "Hello from ${terraform.workspace}"
+}
+
+Terraform automatically replaces:
+
+${terraform.workspace}
+
+Example results:
+
+Workspace	File Created
+dev	dev.txt
+prod	prod.txt
+test	test.txt
+### 3️⃣ Module Is Working Correctly
+
+Your resource is now created through the module:
+
+module.workspace_file.local_file.file
+
+Which means:
+
+Root module
+   ↓
+workspace_file module
+   ↓
+local_file resource
+
+This is exactly how real Terraform projects are structured.
+
+Your Lab Status
+Concept	Status
+Terraform CLI	✅
+Providers	✅
+Resources	✅
+Dependencies	✅
+Variables	✅
+Workspaces	✅
+Modules	✅
+Outputs	✅
+
+You have completed all Terraform fundamentals.
