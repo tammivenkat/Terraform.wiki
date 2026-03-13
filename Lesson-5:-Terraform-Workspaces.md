@@ -145,7 +145,7 @@ If workspace = prod
 Terraform creates:
 
 prod.txt
-7️⃣ Destroying Resources Safely
+### 7️⃣ Destroying Resources Safely
 
 If you run:
 
@@ -161,7 +161,7 @@ Only dev infrastructure will be destroyed.
 
 Production remains untouched.
 
-8️⃣ When Workspaces Are Used
+### 8️⃣ When Workspaces Are Used
 
 Workspaces are commonly used when:
 
