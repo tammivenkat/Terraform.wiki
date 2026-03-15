@@ -755,4 +755,166 @@ Now you should see something like:
 
 <img width="797" height="216" alt="image" src="https://github.com/user-attachments/assets/5e29f2e2-a66b-4ee8-bb64-f6fcb5faa6d3" />
 
+What You Just Learned (Important DevOps Concept)
+
+Default VPC behavior:
+
+Public IP automatically assigned
+
+Custom VPC behavior:
+
+Public IP must be explicitly enabled
+
+This is why production Terraform always defines networking explicitly.
+
+Next Step (Very Interesting)
+
+Once your instance gets the public IP, we will upgrade this project and make the EC2 auto-install a web server using Terraform.
+
+You will deploy a website automatically using Terraform.
+
+Architecture will become:
+
+Internet
+   ↓
+EC2 (Apache Web Server)
+   ↓
+Browser → Your Website
+
+👉 First run:
+
+terraform apply
+
+after adding the public IP line.
+
+Then paste the new output here.
+Your first Terraform-based web server is just one step away 🚀.
+
+Your Terraform VPC project is now working correctly.
+
+You successfully provisioned an EC2 instance using Terraform in Amazon EC2 and received the public IP:
+
+instance_public_ip = 18.215.236.213
+
+That means your infrastructure flow worked exactly as expected.
+
+What Just Happened (Important)
+
+Terraform detected a configuration change:
+
+associate_public_ip_address = true
+
+Because this attribute cannot be modified on an existing instance, Terraform automatically performed a resource replacement:
+
+Old Instance → Destroyed
+New Instance → Created
+
+That’s why you saw:
+
+1 destroyed
+1 added
+
+This behavior is called:
+
+Immutable Infrastructure
+
+This is a core DevOps principle.
+
+Your Current Cloud Architecture
+
+You have successfully built this infrastructure:
+
+AWS Cloud
+│
+├── VPC
+│
+├── Public Subnet
+│
+├── Internet Gateway
+│
+├── Route Table
+│
+├── Security Group
+│
+└── EC2 Instance
+        │
+        └── Public IP → 18.215.236.213
+
+This is real production-style cloud networking.
+
+Quick Test (Optional)
+
+Open your browser and try:
+
+http://18.215.236.213
+
+Nothing will appear yet because no web server is installed.
+But the instance is reachable.
+
+Next Step — Deploy a Web Server Automatically
+
+Now we will make Terraform install Apache automatically when the server launches.
+
+Your architecture will become:
+
+Internet
+   │
+   ▼
+EC2 Instance
+   │
+   ├── Apache Web Server
+   └── HTML Page
+
+Then visiting:
+
+http://18.215.236.213
+
+will show a website deployed by Terraform.
+
+Next Terraform Feature You Will Learn
+
+We will introduce user_data, which allows EC2 to run scripts during boot in Amazon EC2.
+
+Example concept:
+
+#!/bin/bash
+apt update
+apt install apache2 -y
+echo "Hello from Terraform" > /var/www/html/index.html
+systemctl start apache2
+
+Terraform injects this script automatically.
+
+Your Terraform Skill Level Now
+
+You already know:
+
+✔ Terraform provider
+✔ Terraform resource
+✔ Terraform apply/destroy
+✔ AWS authentication
+✔ EC2 provisioning
+✔ VPC + subnet networking
+✔ Security groups
+✔ Terraform outputs
+
+You are already beyond beginner level.
+
+Next Lab (Very Important)
+
+In the next step we will build:
+
+Terraform Project 3 – Automated Web Server
+
+You will learn:
+
+user_data
+
+provisioning scripts
+
+automated infrastructure setup
+
+testing deployments
+
+This is where Terraform becomes powerful DevOps automation.
 
