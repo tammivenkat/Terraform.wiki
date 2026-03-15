@@ -208,3 +208,9 @@ terraform init
 terraform apply
 
 Then paste the output here.
+
+
+
+
+<img width="1326" height="1036" alt="image" src="https://github.com/user-attachments/assets/eff35389-77a4-4399-95fb-77924070d55f" />
+
