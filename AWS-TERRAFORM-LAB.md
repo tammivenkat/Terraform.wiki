@@ -276,7 +276,7 @@ Troubleshooting AWS errors	✅
 
 This is already more than many beginners know.
 
-Now We Start the Real Terraform Project
+## Now We Start the Real Terraform Project
 
 The EC2 example was only a warm-up.
 
@@ -298,7 +298,7 @@ VPC
 
 This mimics a real production setup in Amazon EC2 environments.
 
-Terraform Project Structure (Industry Standard)
+## Terraform Project Structure (Industry Standard)
 
 Create a new project folder:
 
@@ -321,7 +321,7 @@ outputs.tf
 
 This structure is used in real DevOps repositories.
 
-Step 1 — Create Provider File
+### Step 1 — Create Provider File
 
 Create file:
 
@@ -332,7 +332,8 @@ Add:
 provider "aws" {
   region = "us-east-1"
 }
-Step 2 — Create VPC
+
+### Step 2 — Create VPC
 
 Create file:
 
@@ -352,7 +353,7 @@ resource "aws_vpc" "main_vpc" {
 
 This creates a custom VPC instead of using default VPC.
 
-Step 3 — Create Public Subnet
+### Step 3 — Create Public Subnet
 
 Create:
 
@@ -390,13 +391,9 @@ terraform apply
 But companies expect knowledge of:
 
 VPC networking
-
 Subnets
-
 Routing
-
 Security groups
-
 Infrastructure architecture
 
 We are now moving into that real infrastructure layer.
@@ -406,3 +403,280 @@ We are now moving into that real infrastructure layer.
 Did you create the new folder?
 
 terraform-vpc-project
+
+
+## Terraform Lab-2: Build a Real AWS Network Infrastructure
+
+Terraform Lab-2: Build a Real AWS Network Infrastructure using Terraform on Amazon EC2.
+
+This will look very similar to what DevOps teams deploy in production.
+
+Architecture We Will Build
+AWS Cloud
+
+VPC (10.0.0.0/16)
+ │
+ ├── Public Subnet (10.0.1.0/24)
+ │      │
+ │      └── EC2 Web Server
+ │
+ ├── Internet Gateway
+ │
+ ├── Route Table
+ │
+ └── Security Group (Allow SSH + HTTP)
+### Step 1 — Create Project Folder
+
+In your Ubuntu VM:
+
+mkdir terraform-vpc-project
+cd terraform-vpc-project
+
+### Step 2 — Create Terraform Files
+
+Create all files at once:
+
+touch provider.tf vpc.tf subnet.tf igw.tf route-table.tf security-group.tf ec2.tf outputs.tf
+
+Check:
+
+ls
+
+Expected:
+
+provider.tf
+vpc.tf
+subnet.tf
+igw.tf
+route-table.tf
+security-group.tf
+ec2.tf
+outputs.tf
+
+### Step 3 — Provider Configuration
+
+Open:
+
+nano provider.tf
+
+Add:
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+Save.
+
+### Step 4 — Create VPC
+
+Open:
+
+nano vpc.tf
+
+Add:
+
+resource "aws_vpc" "main_vpc" {
+
+  cidr_block = "10.0.0.0/16"
+
+  tags = {
+    Name = "terraform-vpc"
+  }
+
+}
+
+This creates a custom VPC.
+
+### Step 5 — Create Public Subnet
+
+Open:
+
+nano subnet.tf
+
+Add:
+
+resource "aws_subnet" "public_subnet" {
+
+  vpc_id     = aws_vpc.main_vpc.id
+  cidr_block = "10.0.1.0/24"
+
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name = "terraform-public-subnet"
+  }
+
+}
+
+This ensures instances get public IPs automatically.
+
+### Step 6 — Create Internet Gateway
+
+Open:
+
+nano igw.tf
+
+Add:
+
+resource "aws_internet_gateway" "igw" {
+
+  vpc_id = aws_vpc.main_vpc.id
+
+  tags = {
+    Name = "terraform-igw"
+  }
+
+}
+
+Internet gateway allows internet access.
+
+### Step 7 — Create Route Table
+
+Open:
+
+nano route-table.tf
+
+Add:
+
+resource "aws_route_table" "public_rt" {
+
+  vpc_id = aws_vpc.main_vpc.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.igw.id
+  }
+
+  tags = {
+    Name = "terraform-public-rt"
+  }
+
+}
+
+### Step 8 — Associate Route Table with Subnet
+
+Add below in same file:
+
+resource "aws_route_table_association" "public_assoc" {
+
+  subnet_id      = aws_subnet.public_subnet.id
+  route_table_id = aws_route_table.public_rt.id
+
+}
+
+### Step 9 — Create Security Group
+
+Open:
+
+nano security-group.tf
+
+Add:
+
+resource "aws_security_group" "web_sg" {
+
+  name   = "terraform-web-sg"
+  vpc_id = aws_vpc.main_vpc.id
+
+  ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+}
+
+This allows:
+
+SSH
+
+Web traffic
+
+### Step 10 — Create EC2 Instance
+
+Open:
+
+nano ec2.tf
+
+Add:
+
+resource "aws_instance" "web_server" {
+
+  ami           = "ami-0b6c6ebed2801a5cb"
+  instance_type = "t3.micro"
+
+  subnet_id              = aws_subnet.public_subnet.id
+  vpc_security_group_ids = [aws_security_group.web_sg.id]
+
+  tags = {
+    Name = "terraform-web-server"
+  }
+
+}
+### Step 11 — Outputs
+
+Open:
+
+nano outputs.tf
+
+Add:
+
+output "instance_public_ip" {
+  value = aws_instance.web_server.public_ip
+}
+Step 12 — Deploy Infrastructure
+
+Run:
+
+terraform init
+terraform plan
+terraform apply
+
+Type:
+
+yes
+
+Terraform will create:
+
+VPC
+
+Subnet
+
+Internet Gateway
+
+Route Table
+
+Security Group
+
+EC2
+
+All inside Amazon EC2.
+
+What You Will Achieve After This
+
+You will have a complete AWS network environment built using Terraform.
+
+This is the first real DevOps infrastructure project.
+
+✅ Start by creating the files and pasting the code.
+
+Then run:
+
+terraform init
+
+If any error appears, paste it here and we will debug it together.
+
