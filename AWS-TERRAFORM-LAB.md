@@ -680,3 +680,79 @@ terraform init
 
 If any error appears, paste it here and we will debug it together.
 
+
+I did terraform apply, but I can see public ip is blank from output
+
+<img width="913" height="202" alt="image" src="https://github.com/user-attachments/assets/18d90eba-da39-4bb7-bef9-d2f8189ae9f0" />
+
+
+this is a very common issue when creating EC2 inside a custom VPC with Terraform.
+
+Your infrastructure creation is actually 100% successful:
+
+Resources: 7 added
+
+The instance was created in Amazon EC2, but the public IP is missing, which is why the output shows:
+
+instance_public_ip = ""
+Why Public IP Is Empty
+
+When launching EC2 in a custom subnet, AWS does NOT automatically assign a public IP unless you explicitly request it.
+
+Even though you set:
+
+map_public_ip_on_launch = true
+
+Terraform sometimes still needs the explicit EC2 setting.
+
+Fix: Add Public IP Assignment
+
+Open your EC2 configuration:
+
+nano ec2.tf
+
+Update it like this:
+
+resource "aws_instance" "web_server" {
+
+  ami           = "ami-0b6c6ebed2801a5cb"
+  instance_type = "t3.micro"
+
+  subnet_id              = aws_subnet.public_subnet.id
+  vpc_security_group_ids = [aws_security_group.web_sg.id]
+
+  associate_public_ip_address = true
+
+  tags = {
+    Name = "terraform-web-server"
+  }
+
+}
+
+The important line is:
+
+associate_public_ip_address = true
+Apply the Fix
+
+Run:
+
+terraform apply
+
+Terraform will show something like:
+
+~ aws_instance.web_server will be updated
+
+Type:
+
+yes
+Check Output Again
+
+After the update finishes, run:
+
+terraform output
+
+Now you should see something like:
+
+<img width="797" height="216" alt="image" src="https://github.com/user-attachments/assets/5e29f2e2-a66b-4ee8-bb64-f6fcb5faa6d3" />
+
+
