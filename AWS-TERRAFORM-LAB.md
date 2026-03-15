@@ -110,3 +110,137 @@ drwxr-xr-x  3 venkat venkat 4096 Mar 14 22:18 .terraform/
 -rw-rw-r--  1 venkat venkat  181 Mar 15 12:32 terraform.tfstate.backup
 
 
+venkat@ubuntu-srelab:~/terraform-aws-lab$ terraform destroy
+aws_instance.web_server: Refreshing state... [id=i-04d68ee805638ab8c]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_instance.web_server will be destroyed
+  - resource "aws_instance" "web_server" {
+      - ami                                  = "ami-0b6c6ebed2801a5cb" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:131677315098:instance/i-04d68ee805638ab8c" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1c" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - id                                   = "i-04d68ee805638ab8c" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-068520a8245b6c12b" -> null
+      - private_dns                          = "ip-172-31-16-92.ec2.internal" -> null
+      - private_ip                           = "172.31.16.92" -> null
+      - public_dns                           = "ec2-54-235-14-175.compute-1.amazonaws.com" -> null
+      - public_ip                            = "54.235.14.175" -> null
+      - region                               = "us-east-1" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [
+          - "default",
+        ] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0fc176304e48b2445" -> null
+      - tags                                 = {
+          - "Name" = "Terraform-Server"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "Terraform-Server"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-026afae792eee9c6a",
+        ] -> null
+        # (9 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-068520a8245b6c12b" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = false -> null
+          - iops                  = 3000 -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-063eb70f92b31f1ee" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  - instance_id = "i-04d68ee805638ab8c" -> null
+  - public_ip   = "54.235.14.175" -> null
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: yes
+
+aws_instance.web_server: Destroying... [id=i-04d68ee805638ab8c]
+aws_instance.web_server: Still destroying... [id=i-04d68ee805638ab8c, 00m10s elapsed]
+aws_instance.web_server: Still destroying... [id=i-04d68ee805638ab8c, 00m20s elapsed]
+aws_instance.web_server: Still destroying... [id=i-04d68ee805638ab8c, 00m30s elapsed]
+aws_instance.web_server: Still destroying... [id=i-04d68ee805638ab8c, 00m40s elapsed]
+aws_instance.web_server: Still destroying... [id=i-04d68ee805638ab8c, 00m50s elapsed]
+aws_instance.web_server: Still destroying... [id=i-04d68ee805638ab8c, 01m00s elapsed]
+aws_instance.web_server: Destruction complete after 1m3s
+
+Destroy complete! Resources: 1 destroyed.
+venkat@ubuntu-srelab:~/terraform-aws-lab$
+
+
