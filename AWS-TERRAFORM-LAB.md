@@ -58,3 +58,41 @@ cd terraform-aws-lab
 
 
 
+venkat@ubuntu-srelab:~/terraform-aws-lab$ vi main.tf
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_instance" "web_server" {
+
+  ami           = "ami-0b6c6ebed2801a5cb"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "Terraform-Server"
+  }
+
+}
+
+venkat@ubuntu-srelab:~/terraform-aws-lab$ vi output.tf
+output "instance_id" {
+  value = aws_instance.web_server.id
+}
+
+output "public_ip" {
+  value = aws_instance.web_server.public_ip
+}
+venkat@ubuntu-srelab:~/terraform-aws-lab$
+
+venkat@ubuntu-srelab:~/terraform-aws-lab$ ll
+total 36
+drwxrwxr-x  3 venkat venkat 4096 Mar 15 12:55 ./
+drwxr-x--- 23 venkat venkat 4096 Mar 14 22:11 ../
+-rw-rw-r--  1 venkat venkat  203 Mar 14 23:13 main.tf
+-rw-rw-r--  1 venkat venkat  130 Mar 14 22:17 output.tf
+drwxr-xr-x  3 venkat venkat 4096 Mar 14 22:18 .terraform/
+-rw-r--r--  1 venkat venkat 1377 Mar 14 22:18 .terraform.lock.hcl
+-rw-rw-r--  1 venkat venkat 5589 Mar 15 12:32 terraform.tfstate
+-rw-rw-r--  1 venkat venkat  181 Mar 15 12:32 terraform.tfstate.backup
+
+
