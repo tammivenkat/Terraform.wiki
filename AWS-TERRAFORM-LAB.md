@@ -56,6 +56,20 @@ Create directory:
 mkdir terraform-aws-lab
 cd terraform-aws-lab
 
+venkat@ubuntu-srelab:~/terraform-aws-lab$ aws ec2 describe-instance-types \
+--filters Name=free-tier-eligible,Values=true \
+--query "InstanceTypes[].InstanceType"
+[
+    "c7i-flex.large",
+    "t4g.small",
+    "t3.micro",
+    "t4g.micro",
+    "t3.small",
+    "m7i-flex.large"
+]
+venkat@ubuntu-srelab:~/terraform-aws-lab$
+
+
 
 
 venkat@ubuntu-srelab:~/terraform-aws-lab$ vi main.tf
