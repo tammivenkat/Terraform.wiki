@@ -304,3 +304,12 @@ Then we go next level:
 
 🔥 EC2 module + full web server (final architecture)
 
+<img width="980" height="217" alt="image" src="https://github.com/user-attachments/assets/9db042af-2cc1-4ea5-b047-b744e4a0ad5a" />
+
+
+
+<img width="1912" height="197" alt="image" src="https://github.com/user-attachments/assets/57143ffa-a73e-4170-9b8c-5a605c4c848a" />
+
+
+
+
